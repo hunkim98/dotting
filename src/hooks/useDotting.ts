@@ -8,6 +8,7 @@ import {
   PixelModifyItem,
 } from "../components/Canvas/types";
 import { DottingRef } from "../components/Dotting";
+import { BaseFileExporter } from "../exporters";
 
 const useDotting = (ref: MutableRefObject<DottingRef | null>) => {
   const clear = useCallback(() => {
@@ -24,6 +25,16 @@ const useDotting = (ref: MutableRefObject<DottingRef | null>) => {
   const erasePixels = useCallback(
     (changes: Array<{ rowIndex: number; columnIndex: number }>) => {
       ref.current?.erasePixels(changes);
+    },
+    [ref],
+  );
+
+  const downloadFile = useCallback(
+    (
+      exporter: BaseFileExporter,
+      options?: { isGridVisible?: boolean; filename?: string },
+    ) => {
+      ref.current?.downloadFile(exporter, options);
     },
     [ref],
   );
@@ -97,6 +108,7 @@ const useDotting = (ref: MutableRefObject<DottingRef | null>) => {
     clear,
     colorPixels,
     erasePixels,
+    downloadFile,
     downloadImage,
     setIndicatorPixels,
     undo,
