@@ -28,6 +28,7 @@ import {
   LayerProps,
   PixelModifyItem,
 } from "./Canvas/types";
+import { BaseFileExporter } from "../exporters";
 import { validateLayers } from "../utils/data";
 import { TouchyEvent } from "../utils/touch";
 
@@ -68,6 +69,10 @@ export interface DottingRef {
   clear: () => void;
   colorPixels: (data: Array<PixelModifyItem>) => void;
   erasePixels: (data: Array<{ rowIndex: number; columnIndex: number }>) => void;
+  downloadFile: (
+    exporter: BaseFileExporter,
+    options?: { isGridVisible?: boolean; filename?: string },
+  ) => void;
   downloadImage: (options: ImageDownloadOptions) => void;
   setIndicatorPixels: (data: Array<PixelModifyItem>) => void;
   undo: () => void;
@@ -763,6 +768,16 @@ const Dotting = forwardRef<DottingRef, DottingProps>(function Dotting(
     [editor],
   );
 
+  const downloadFile = useCallback(
+    (
+      exporter: BaseFileExporter,
+      options?: { isGridVisible?: boolean; filename?: string },
+    ) => {
+      editor?.downloadFile(exporter, options);
+    },
+    [editor],
+  );
+
   const downloadImage = useCallback(
     (options?: ImageDownloadOptions) => {
       editor?.downloadImage(options);
@@ -993,6 +1008,7 @@ const Dotting = forwardRef<DottingRef, DottingProps>(function Dotting(
       clear,
       colorPixels,
       erasePixels,
+      downloadFile,
       downloadImage,
       setIndicatorPixels,
       undo,
@@ -1049,6 +1065,7 @@ const Dotting = forwardRef<DottingRef, DottingProps>(function Dotting(
       clear,
       colorPixels,
       erasePixels,
+      downloadFile,
       downloadImage,
       setIndicatorPixels,
       undo,

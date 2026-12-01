@@ -23,7 +23,8 @@ export type PixelData = {
 
 export interface ImageDownloadOptions {
   isGridVisible?: boolean;
-  type: "png" | "svg";
+  type: "png" | "svg" | "json";
+  filename?: string;
 }
 
 export type DottingData = Map<number, Map<number, PixelData>>;
